@@ -28,9 +28,10 @@ Tanner’s brief selected the small-business acquisition topic, the finance inpu
 
 ## Deployment and submission
 
-- Complete the résumé and obtain Tanner’s approval of the public copy.
+The progress build is live on GitHub Pages. The [homepage](https://tanner-hwy40.github.io/is201-final-project/), [résumé](https://tanner-hwy40.github.io/is201-final-project/resume.html), and [simulator](https://tanner-hwy40.github.io/is201-final-project/app.html) were tested over HTTPS. The [scratch path](https://tanner-hwy40.github.io/is201-final-project/scratch.html) currently serves the empty starter. [GitHub repository](https://github.com/Tanner-HWY40/is201-final-project).
+
 - Finish and review the scratch page, local media tests, and student-selected app enhancement.
-- Confirm the destination repository. GitHub Pages serves the committed HTML and assets from the selected branch and folder as a static site. Publish from the root of the approved branch and verify the site under its actual repository path.
+- Push updates to the main branch. GitHub Pages serves the committed HTML and assets from the branch root as a static site. Verify updates under the actual repository path.
 - Run the hosted checks in [QA_REPORT.md](QA_REPORT.md). Record the four verified HTTPS URLs and copy the scratch URL from the deployed site.
 - Tanner independently reviews the public site on another device, verifies the video and Tableau interactions, completes the self-assessment, and submits the assignment.
 

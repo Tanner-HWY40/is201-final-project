@@ -13,7 +13,7 @@ Deadline: December 17, 2026 at 11:59 PM Mountain Time.
 | 7 | Build and test the acquisition simulator | Passed |
 | 8 | Record Tanner’s feature choice, rationale and feedback, then implement and retest | Requires Manual Verification |
 | 9 | Verify local links, layout, media and calculations | Requires Manual Verification |
-| 10 | Confirm repository authorization and résumé approval, then deploy with GitHub Pages | Requires Manual Verification |
+| 10 | Confirm repository authorization and résumé approval, then deploy progress build | Passed |
 | 11 | Repeat browser tests at public HTTPS paths | Requires Manual Verification |
 | 12 | Audit individual rubric requirements | Requires Manual Verification |
 | 13 | Deliver exact hosted URLs, reports and independent submission checklist | Requires Manual Verification |
@@ -50,11 +50,11 @@ Deadline: December 17, 2026 at 11:59 PM Mountain Time.
 | Student creative choices documented | Passed | README.md | Recorded the project concept and analytical goals provided by Tanner. |
 | App iterated with student feedback | Requires Manual Verification | README.md, app.html | Await feature selection and rationale. Implement and retest. |
 | Undergraduate scope | Passed | Project brief | Tanner identified as an undergraduate. |
-| Public HTTPS hosting | Failed | GitHub Pages | Await full site and publish to the authorized repository. |
-| Verified public homepage URL | Failed | GitHub Pages | Pending publication. |
-| Verified public résumé URL | Failed | GitHub Pages | Pending publication. |
-| Verified public scratch URL | Failed | GitHub Pages | Pending authored scratch page and publication. |
-| Verified public application URL | Failed | GitHub Pages | Pending publication. |
+| Public HTTPS hosting | Passed | GitHub Pages | Progress build deployed from main. Publish remaining scratch and app work once ready. |
+| Verified public homepage URL | Passed | [index.html](https://tanner-hwy40.github.io/is201-final-project/index.html) | Loaded in Chrome over HTTPS. |
+| Verified public résumé URL | Passed | [resume.html](https://tanner-hwy40.github.io/is201-final-project/resume.html) | Loaded in Chrome over HTTPS. |
+| Verified public scratch URL | Failed | [scratch.html](https://tanner-hwy40.github.io/is201-final-project/scratch.html) | HTTP 200 serves an empty file. Publish and retest the authored page before submission. |
+| Verified public application URL | Passed | [app.html](https://tanner-hwy40.github.io/is201-final-project/app.html) | Loaded in Chrome over HTTPS. |
 | Hosted links tested | Requires Manual Verification | QA_REPORT.md | Repeat on public HTTPS. |
 | Hosted media tested | Requires Manual Verification | QA_REPORT.md | Play video and interact with workbook from public scratch URL. |
 | Public site ready for independent review | Requires Manual Verification | GitHub Pages | Verify all four public pages after publication. |

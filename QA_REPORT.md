@@ -8,10 +8,21 @@ The simulator produced $24,862 of Year 1 cash flow with default assumptions. Its
 
 A separate temporary HTML fixture confirmed that the REI YouTube embed played and Tableau's Top Ski Resorts workbook emitted its first-interactive event. A worksheet change from Best Week to Best Resort succeeded. The workbook appears wider than the preview area at its default internal layout. Review the final embed at phone width and keep any necessary horizontal scrolling inside the visualization wrapper. The 960 × 720 scratch photograph was checked locally as a JPEG.
 
+## Public progress build
+
+GitHub Pages serves the approved progress build from the root of the main branch. Chrome repeated the checks at all four widths on the public homepage, résumé, and simulator, including the homepage/résumé round trip, mobile navigation, and simulator calculation and input tests. The homepage, stylesheet, navigation script, and masthead image returned HTTP 200. The scratch path returned HTTP 200 with a zero-byte body.
+
+| Page | HTTPS address | Result |
+|---|---|---|
+| Homepage | [Home](https://tanner-hwy40.github.io/is201-final-project/) | Verified |
+| Résumé | [Résumé](https://tanner-hwy40.github.io/is201-final-project/resume.html) | Verified |
+| Scratch | [Scratch](https://tanner-hwy40.github.io/is201-final-project/scratch.html) | Blank; awaiting student work |
+| Simulator | [Simulator](https://tanner-hwy40.github.io/is201-final-project/app.html) | Verified |
+
 ## Pending checks
 
 - Complete the student-authored scratch page and test the linked stylesheet, three styled containers, list nesting, image credit, fragment links and cross-page links.
 - Verify the YouTube and Tableau components together in the finished scratch page, including a workbook selection and responsive fit.
 - Add and retest the student-selected simulator improvement.
-- Publish to GitHub Pages, then open all four HTTPS pages from the repository subpath. Repeat anchor, navigation, responsive layout, image, playback, interactive workbook, and representative app smoke tests.
-- Record the verified four HTTPS URLs, deployment status, and any remaining browser differences.
+- Publish the scratch and simulator updates, then open all four HTTPS pages from the repository subpath. Repeat anchor, navigation, responsive layout, image, playback, interactive workbook, and representative app smoke tests.
+- Record the final scratch-page result and any remaining browser differences.
