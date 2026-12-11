@@ -1,0 +1,31 @@
+body {
+    margin: 0;
+    background-color: #e7eff4;
+    color: #172b38;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+a {
+    color: #155475;
+}
+
+img {
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+    height: auto;
+}
+
+iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
