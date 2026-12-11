@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Model small business acquisition financing and five years of cash flow with editable scenarios.">
+<title>Business Acquisition &amp; ROI Simulator</title>
+<style>
+    :root { color-scheme: light; --ink: #172735; --muted: #4a5b69; --navy: #162b3a; --line: #d4e0e5; --teal: #11665f; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #edf2f4; color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    a { color: #0b5e56; text-underline-offset: .2em; }
+    :focus-visible { outline: 2px solid #087a70; outline-offset: 3px; }
+    .wrap { max-width: 86rem; padding-inline: clamp(1rem, 4vw, 4rem); margin-inline: auto; }
+    header { background: var(--navy); color: white; padding: 1.5rem 0 2.4rem; }
+    header a { color: #c0e9df; }
+    header p { max-width: 58rem; color: #d2e1e8; }
+    h1 { margin: .9rem 0 .4rem; font-size: clamp(1.9rem, 4.8vw, 3.6rem); line-height: 1.1; letter-spacing: -.045em; }
+    h2 { margin: 0 0 .8rem; font-size: 1.3rem; }
+    p { margin: 0 0 1rem; }
+    .dashboard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 1.5rem 3rem; align-items: start; }
+    .panel { min-width: 0; background: white; padding: clamp(1rem, 2vw, 1.6rem); border: 1px solid var(--line); border-radius: .9rem; }
+    .results { display: grid; min-width: 0; gap: 1rem; }
+    fieldset { min-inline-size: 0; margin: 0 0 1.2rem; border: 0; padding: .7rem 0 0; border-top: 1px solid var(--line); }
+    legend, label, th { font-weight: 650; }
+    .field { margin-bottom: .9rem; }
+    .field label, small { display: block; }
+    small, .muted { color: var(--muted); }
+    input[type=number], select { width: 100%; min-height: 2.6rem; border: 1px solid #8d9da8; border-radius: .35rem; color: var(--ink); background: #fff; font: inherit; padding: .35rem .5rem; }
+    input[type=range] { width: 100%; accent-color: var(--teal); margin: .65rem 0 .1rem; }
+    input:user-invalid { border-color: #a12e34; }
+    button { font: inherit; font-weight: 650; cursor: pointer; color: white; background: var(--teal); border: 0; border-radius: .4rem; padding: .55rem .9rem; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .65rem; margin: 0; }
+    .metrics div { background: #f2f7f8; border: 1px solid var(--line); padding: .8rem; border-radius: .5rem; }
+    dt { color: var(--muted); font-size: .88rem; }
+    dd { margin: .1rem 0 0; font-weight: 700; font-size: clamp(1.1rem, 2vw, 1.4rem); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .notice { color: #8c222c; font-weight: 650; margin: 0; }
+    .output-header { display: grid; align-items: end; gap: .75rem; margin-bottom: 1rem; }
+    .output-header h2 { margin: 0; }
+    .chart { display: grid; gap: .6rem; margin: 1rem 0; }
+    .chart-row { display: grid; grid-template-columns: 3.3rem minmax(0, 1fr) minmax(5rem, auto); align-items: center; gap: .4rem; font-size: .83rem; }
+    .track { position: relative; height: .9rem; background: #ebf2f4; border-radius: .2rem; overflow: hidden; }
+    .track::after { content: ""; position: absolute; inset: 0 auto 0 50%; border-left: 1px solid #647b88; }
+    .bar { position: absolute; height: 100%; background: var(--teal); }
+    .bar.negative { background: #a33b44; }
+    .figure-value { text-align: right; font-variant-numeric: tabular-nums; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+    th, td { text-align: right; padding: .5rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    summary { cursor: pointer; font-weight: 650; }
+    details ul { padding-left: 1.2rem; margin-bottom: 0; }
+    @media (min-width: 560px) { .output-header { grid-template-columns: 1fr 12rem; } }
+    @media (min-width: 940px) { .dashboard { grid-template-columns: minmax(17rem, .66fr) minmax(0, 1.6fr); } }
+</style>
+</head>
+<body>
+<header>
+    <div class="wrap">
+        <nav aria-label="Site navigation"><a href="index.html">Home</a></nav>
+        <h1>Business Acquisition &amp; ROI Simulator</h1>
+        <p>Estimate acquisition debt, owner cash flow, and five years of returns. The starting figures are hypothetical. This model excludes taxes and resale proceeds and assumes fixed annual expenses and a fixed-rate loan.</p>
+    </div>
+</header>
+<main class="wrap dashboard">
+    <form class="panel" id="assumptions">
+        <h2>Deal assumptions</h2>
+        <fieldset><legend>Acquisition · USD</legend><div id="acquisition-fields"></div></fieldset>
+        <fieldset><legend>Financing</legend><div id="financing-fields"></div></fieldset>
+        <fieldset><legend>Growth and closing</legend><div id="growth-fields"></div></fieldset>
+        <fieldset><legend>Scenario adjustments</legend>
+            <p class="muted">Each scenario shifts Year 1 profit and adds percentage points to the annual growth input.</p>
+            <div id="scenario-fields"></div>
+        </fieldset>
+        <button type="reset">Reset to defaults</button>
+    </form>
+
+    <div class="results">
+        <section class="panel">
+            <div class="output-header">
+                <h2>Year 1 results</h2>
+                <div>
+                    <label for="active-scenario">Displayed scenario</label>
+                    <select id="active-scenario" form="assumptions">
+                        <option value="conservative">Conservative</option>
+                        <option value="base" selected>Base</option>
+                        <option value="optimistic">Optimistic</option>
+                    </select>
+                </div>
+            </div>
+            <p id="message" class="notice" role="status"></p>
+            <dl id="metrics" class="metrics"></dl>
+        </section>
+
+        <section class="panel">
+            <h2>Five-year cash flow</h2>
+            <div id="chart" class="chart" aria-hidden="true"></div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Five-year projection table">
+                <table aria-label="Five-year projection">
+                    <thead><tr><th scope="col">Year</th><th scope="col">Profit</th><th scope="col">Debt service</th><th scope="col">Net cash flow</th></tr></thead>
+                    <tbody id="projection"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Scenario comparison</h2>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Scenario comparison table">
+                <table aria-label="Scenario comparison">
+                    <thead><tr><th scope="col">Scenario</th><th scope="col">Growth</th><th scope="col">Year 1 cash</th><th scope="col">Year 1 return</th><th scope="col">5-year cash</th></tr></thead>
+                    <tbody id="scenarios"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <details class="panel">
+            <summary>How the metrics are calculated</summary>
+            <ul>
+                <li>Adjusted operating cash flow is projected profit less replacement management, capital expenditures, and operating reserves.</li>
+                <li>Cash-on-cash return is Year 1 cash flow after debt service divided by down payment, closing costs, and initial working capital combined.</li>
+                <li>Debt service coverage is adjusted operating cash flow divided by annual loan payments. It is undefined for a cash purchase.</li>
+                <li>Price multiple is purchase price divided by the stated annual profit input when that input is positive.</li>
+                <li>Simple payback divides initial cash by positive Year 1 cash flow. It assumes that cash flow stays constant.</li>
+                <li>Five-year cash totals operating cash flow after debt payments and excludes the initial investment.</li>
+            </ul>
+        </details>
+    </div>
+</main>
+<script>
+    const scenarios = [
+        { id: 'conservative', label: 'Conservative', profit: -15, growth: -3 },
+        { id: 'base', label: 'Base', profit: 0, growth: 0 },
+        { id: 'optimistic', label: 'Optimistic', profit: 15, growth: 3 }
+    ];
+    const moneyLimit = 1e12;
+    const fields = {
+        acquisition: [
+            ['price', 'Purchase price', 500000, 0, moneyLimit, 'any', 'Amount paid for the business.'],
+            ['profit', 'Annual business profit', 150000, -moneyLimit, moneyLimit, 'any', 'Profit before acquisition debt and the costs entered below. Leave those costs at zero if already deducted in this figure.'],
+            ['management', 'Annual replacement management', 35000, 0, moneyLimit, 'any', 'Cost to hire management if that expense is outside stated profit.'],
+            ['capex', 'Annual capital expenditures', 12000, 0, moneyLimit, 'any', 'Recurring spending for long-term assets or equipment.'],
+            ['reserves', 'Annual operating reserves', 8000, 0, moneyLimit, 'any', 'Cash set aside each year for operating needs.']
+        ],
+        financing: [
+            ['down', 'Down payment (%)', 25, 0, 100, .1, 'Share of the purchase price paid in cash.', true],
+            ['rate', 'Annual loan interest (%)', 8, 0, 100, .1, 'Fixed nominal interest rate, with monthly payments.', true],
+            ['term', 'Loan term (months)', 84, 1, 600, 1, 'Number of monthly payments. Enter 60 for a five-year term.']
+        ],
+        growth: [
+            ['growth', 'Annual profit growth (%)', 3, -100, 100, .1, 'Compounds starting in Year 2. For a loss, positive growth reduces the loss toward zero.', true],
+            ['closing', 'Closing costs (USD)', 10000, 0, moneyLimit, 'any', 'One-time transaction costs paid upfront.'],
+            ['working', 'Initial working capital (USD)', 20000, 0, moneyLimit, 'any', 'Additional cash invested at closing to fund operations.']
+        ],
+        scenario: scenarios.flatMap(({ id, label, profit, growth }) => [
+            [id + 'Profit', label + ' Year 1 profit adjustment (%)', profit, -100, 100, .1, 'Positive adjustments improve profit or reduce a loss.'],
+            [id + 'Growth', label + ' annual growth adjustment (pp)', growth, -100, 100, .1, 'Added to annual growth. The combined rate must be at least −100%.']
+        ])
+    };
+
+    const form = document.querySelector('#assumptions');
+    const activeScenario = document.querySelector('#active-scenario');
+    const metrics = document.querySelector('#metrics');
+    const chart = document.querySelector('#chart');
+    const projection = document.querySelector('#projection');
+    const comparisons = document.querySelector('#scenarios');
+    const message = document.querySelector('#message');
+    const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+    const loanDollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+    const rounded = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+    const format = (value, formatter = dollars) => value === null ? '—' : formatter.format(value);
+    const percent = value => value === null ? '—' : rounded.format(value * 100) + '%';
+    const multiple = value => value === null ? '—' : rounded.format(value) + '×';
+
+    for (const [group, definitions] of Object.entries(fields)) {
+        document.querySelector('#' + group + '-fields').innerHTML = definitions.map(
+            ([id, label, initial, min, max, step, hint, slider]) =>
+                '<div class="field"><label for="' + id + '">' + label + '</label>' +
+                '<input type="number" id="' + id + '" name="' + id + '" value="' + initial +
+                '" min="' + min + '" max="' + max + '" step="' + step + '" required aria-describedby="' + id + '-hint">' +
+                (slider ? '<input type="range" data-field="' + id + '" aria-label="Adjust ' + label +
+                    '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + initial + '">' : '') +
+                '<small id="' + id + '-hint">' + hint + '</small></div>'
+        ).join('');
+    }
+
+    function monthlyPayment(principal, annualRate, months) {
+        const rate = annualRate / 1200;
+        if (rate === 0) return principal / months;
+        return principal * rate / -Math.expm1(-months * Math.log1p(rate));
+    }
+
+    function calculate(values, id) {
+        const upfront = values.price * values.down / 100;
+        const principal = values.price - upfront;
+        const payment = monthlyPayment(principal, values.rate, values.term);
+        const investment = upfront + values.closing + values.working;
+        const expenses = values.management + values.capex + values.reserves;
+        const growth = (values.growth + values[id + 'Growth']) / 100;
+        let profit = values.profit + Math.abs(values.profit) * values[id + 'Profit'] / 100;
+
+        const years = Array.from({ length: 5 }, (_, index) => {
+            const months = Math.max(0, Math.min(12, values.term - index * 12));
+            const debt = payment * months;
+            const adjusted = profit - expenses;
+            const result = { profit, debt, adjusted, cash: adjusted - debt };
+            profit = profit < 0 && growth >= 0 ? profit / (1 + growth) : profit * (1 + (profit < 0 ? -growth : growth));
+            return result;
+        });
+        const first = years[0];
+        return {
+            upfront, principal, payment, investment, growth, years,
+            cashReturn: investment > 0 ? first.cash / investment : null,
+            coverage: first.debt > 0 ? first.adjusted / first.debt : null,
+            priceMultiple: values.profit > 0 ? values.price / values.profit : null,
+            payback: investment > 0 && first.cash > 0 ? investment / first.cash : null
+        };
+    }
+
+    function clearResults(error) {
+        message.textContent = error;
+        for (const element of [metrics, chart, projection, comparisons]) element.replaceChildren();
+    }
+
+    function update() {
+        if (!form.checkValidity()) {
+            clearResults('Enter a valid value in every field to calculate results.');
+            return;
+        }
+        const values = Object.fromEntries(Array.from(form.querySelectorAll('input[type=number]'),
+            input => [input.name, input.valueAsNumber]));
+        if (scenarios.some(({ id }) => values.growth + values[id + 'Growth'] < -100)) {
+            clearResults('Combined annual growth must be at least −100% in each scenario.');
+            return;
+        }
+        const results = Object.fromEntries(scenarios.map(({ id }) => [id, calculate(values, id)]));
+        const result = results[activeScenario.value];
+        const first = result.years[0];
+        const hasNegativeYear = result.years.some(year => year.cash < 0);
+        message.textContent = hasNegativeYear ? 'Cash flow is negative in at least one projected year for this scenario.' : '';
+        const cards = [
+            ['Annual cash flow after debt', format(first.cash)],
+            ['Cash-on-cash return', percent(result.cashReturn)],
+            ['Debt service coverage', multiple(result.coverage)],
+            ['Total initial cash', format(result.investment)],
+            ['Down payment', format(result.upfront)],
+            ['Loan principal', format(result.principal)],
+            ['Monthly loan payment', format(result.payment, loanDollars)],
+            ['Annual debt service', format(first.debt)],
+            ['Adjusted operating cash flow', format(first.adjusted)],
+            ['Average monthly cash flow', format(first.cash / 12, loanDollars)],
+            ['Purchase price multiple', multiple(result.priceMultiple)],
+            ['Simple payback', result.payback === null ? '—' : rounded.format(result.payback) + ' years']
+        ];
+        metrics.innerHTML = cards.map(([label, value]) => '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>').join('');
+        const bound = Math.max(1, ...result.years.map(year => Math.abs(year.cash)));
+        chart.innerHTML = result.years.map(({ cash }, index) => {
+            const width = Math.abs(cash) / bound * 50;
+            const start = cash < 0 ? 50 - width : 50;
+            return '<div class="chart-row"><span>Year ' + (index + 1) + '</span><div class="track">' +
+                '<span class="bar ' + (cash < 0 ? 'negative' : '') + '" style="left:' + start + '%;width:' + width + '%"></span>' +
+                '</div><span class="figure-value">' + format(cash) + '</span></div>';
+        }).join('');
+        projection.innerHTML = result.years.map(({ profit, debt, cash }, index) =>
+            '<tr><th scope="row">' + (index + 1) + '</th><td>' + format(profit) + '</td><td>' +
+            format(debt) + '</td><td>' + format(cash) + '</td></tr>').join('');
+        comparisons.innerHTML = scenarios.map(({ id, label }) => {
+            const item = results[id];
+            return '<tr><th scope="row">' + label + '</th><td>' + percent(item.growth) + '</td><td>' +
+                format(item.years[0].cash) + '</td><td>' + percent(item.cashReturn) + '</td><td>' +
+                format(item.years.reduce((sum, year) => sum + year.cash, 0)) + '</td></tr>';
+        }).join('');
+    }
+
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('input', event => {
+        const input = event.target;
+        if (input.dataset.field) {
+            form.elements[input.dataset.field].value = input.value;
+        } else if (input.type === 'number' && input.validity.valid) {
+            const range = form.querySelector('[data-field="' + input.name + '"]');
+            if (range) range.value = input.value;
+        }
+        update();
+    });
+    activeScenario.addEventListener('change', update);
+    form.addEventListener('reset', () => setTimeout(update, 0));
+    update();
+</script>
+</body>
+</html>

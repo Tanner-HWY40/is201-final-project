@@ -1,0 +1,98 @@
+:root {
+    --ink: #141c24;
+    --paper: #f3f2ed;
+    --navy: #172634;
+    --accent: #dce9e8;
+}
+
+body {
+    color: var(--ink);
+    background: var(--paper);
+    font-family: system-ui, sans-serif;
+    letter-spacing: normal;
+}
+
+.skip-link {
+    position: fixed;
+    z-index: 1050;
+    top: .75rem;
+    left: .75rem;
+    transform: translateY(-200%);
+    background: white;
+    color: var(--ink);
+    padding: .75rem 1rem;
+}
+
+.skip-link:focus { transform: none; }
+a:focus-visible, #mainNav button:focus-visible { outline: 3px solid #6594a3; outline-offset: 3px; }
+section[id] { scroll-margin-top: 5rem; }
+
+#mainNav { background: var(--paper); }
+#mainNav .navbar-brand, #mainNav .nav-link, #mainNav .navbar-toggler { color: var(--ink); }
+#mainNav .nav-link { font-weight: 550; }
+#mainNav.navbar-shrink, .resume-nav { box-shadow: 0 1px 0 #16263426; }
+#mainNav.navbar-shrink .nav-link:hover, #mainNav.navbar-shrink .nav-link.active { color: #354f60; }
+
+.masthead {
+    min-height: min(49rem, 100svh);
+    height: auto;
+    padding: 9rem 0 6rem;
+    background-image: linear-gradient(90deg, #101923f5, #101923bd 48%, #10192338), url("../assets/img/bg-masthead.jpg");
+}
+
+.hero-copy { color: white; max-width: 38rem; }
+.eyebrow { font-size: .78rem; font-weight: 650; letter-spacing: .17em; text-transform: uppercase; }
+.masthead h1, .resume-intro h1 {
+    font: 400 clamp(3.5rem, 10vw, 8rem)/.9 Georgia, serif;
+    letter-spacing: -.055em;
+    color: white;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+.hero-intro { max-width: 30rem; margin: 1.75rem 0; font-size: clamp(1.05rem, 2.2vw, 1.25rem); color: #edf1f2; }
+.btn-primary {
+    --bs-btn-bg: var(--accent);
+    --bs-btn-color: var(--ink);
+    --bs-btn-hover-bg: #bed2d8;
+    --bs-btn-hover-color: var(--ink);
+    --bs-btn-active-bg: #bed2d8;
+    --bs-btn-active-color: var(--ink);
+}
+.about-section { background: var(--navy); color: #edf1f2; padding: clamp(3.5rem, 8vw, 7rem) 0; }
+.about-section p { margin-bottom: 1rem; font-size: 1.1rem; line-height: 1.75; }
+.about-section p:last-child { margin-bottom: 0; }
+h2 { font: 400 clamp(2rem, 5vw, 3.6rem)/1.02 Georgia, serif; margin-bottom: 1.25rem; }
+.projects-section { padding: clamp(3rem, 8vw, 7rem) 0; }
+.projects-section .featured-text { padding: 1.75rem 0 0; border: 0; }
+.featured-text li { margin-bottom: .6rem; }
+.goal-photo { width: 100%; height: auto; }
+.text-link { color: #244b5f; font-weight: 650; text-underline-offset: .2em; }
+.footer { padding: 2rem 0; background: #111a23; color: #edf1f2; }
+.footer a { color: inherit; text-underline-offset: .2em; }
+.resume-intro { background: var(--navy); color: #edf1f2; padding: 6rem 0 4rem; }
+.resume-intro h1 { font-size: clamp(3rem, 8vw, 5rem); }
+.resume-nav { background: var(--paper); }
+.resume-content { max-width: 58rem; padding-block: 3rem 5rem; }
+.resume-content section { padding-block: 1.5rem; border-bottom: 1px solid #bec7c9; }
+.resume-content h2 { font-size: 2rem; }
+
+@media (min-width: 992px) {
+    #mainNav:not(.navbar-shrink) { background: linear-gradient(#101923d9, #101923a6 65%, transparent); }
+    #mainNav:not(.navbar-shrink) .navbar-brand, #mainNav:not(.navbar-shrink) .nav-link { color: white; }
+    #mainNav:not(.navbar-shrink) .nav-link:hover { text-decoration: underline; text-underline-offset: .3em; }
+    .projects-section .featured-text { padding: 0 0 0 3rem; }
+}
+
+@media print {
+    nav, .skip-link, .footer { display: none !important; }
+    .resume-intro { color: black; background: white; padding: 0; }
+    .resume-intro h1 { color: black; font-size: 36pt; }
+    .resume-content { padding-block: 0; }
+    .resume-content section { break-inside: avoid; }
+}
+
+.experience-section { padding: clamp(3rem, 8vw, 7rem) 0 0; }
+.experience-section article { padding-top: .85rem; }
+.experience-section h3, .resume-content h3 { font-size: 1.15rem; font-weight: 650; }
+.experience-section p, .resume-content p, .resume-content li { line-height: 1.65; }
+.resume-content ul:last-child, .resume-content p:last-child { margin-bottom: 0; }
