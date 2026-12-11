@@ -96,3 +96,17 @@ h2 { font: 400 clamp(2rem, 5vw, 3.6rem)/1.02 Georgia, serif; margin-bottom: 1.25
 .experience-section h3, .resume-content h3 { font-size: 1.15rem; font-weight: 650; }
 .experience-section p, .resume-content p, .resume-content li { line-height: 1.65; }
 .resume-content ul:last-child, .resume-content p:last-child { margin-bottom: 0; }
+
+.ski-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.5rem, 1.5vw, 1rem);
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+.ski-photos img { display: block; width: 100%; height: auto; border-radius: .35rem; }
+.ski-photos img:first-child { grid-column: 1 / -1; }
+
+@media (min-width: 768px) {
+    .ski-photos { grid-template-columns: minmax(0, 16fr) repeat(2, minmax(0, 9fr)); }
+    .ski-photos img:first-child { grid-column: auto; }
+}
