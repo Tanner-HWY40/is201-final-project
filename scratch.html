@@ -5,38 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Skiing | Tanner Wagstaff</title>
     <link rel="stylesheet" href="css/scratch.css">
+    <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
 </head>
 <body>
     <main>
-        <h1>Skiing</h1>
-        <p>I enjoy skiing with family and friends, exploring mountain terrain, and spending a powder day outdoors.</p>
-        <p><a href="#first-day-video">Jump to the first-day skiing video</a></p>
-        <p><a href="app.html">Try the Business Acquisition &amp; ROI Simulator</a></p>
+        <div class="intro">
+            <nav aria-label="Site navigation">
+                <a href="index.html">Home and résumé</a>
+                <a href="app.html">Acquisition simulator</a>
+            </nav>
+            <h1>Skiing</h1>
+            <p>I like skiing with family and friends, especially when there’s fresh snow and we can explore new terrain. Working in ski rentals has also shown me how much goes into getting people and their gear onto the mountain.</p>
+            <a href="#snow-data">Jump to the ski resort data</a>
+        </div>
 
-        <img src="assets/img/skiing-powder.webp" width="720" height="960" alt="Two skiers pause on a powder-covered slope">
+        <div class="photos">
+            <img src="assets/img/ski-pines.webp" width="960" height="720" alt="Two skiers among snow-covered pines">
+            <img src="assets/img/ski-group.webp" width="720" height="960" alt="Three skiers below a snowy mountain peak">
+            <img src="assets/img/ski-powder.webp" width="720" height="960" alt="Two skiers on a powder-covered slope">
+        </div>
 
-        <h2>What to bring</h2>
-        <ol>
-            <li>Ski gear
-                <ul>
-                    <li>Skis and bindings</li>
-                    <li>Ski boots</li>
-                    <li>Poles</li>
-                </ul>
-            </li>
-            <li>Clothing and protection
-                <ul>
-                    <li>Helmet and goggles</li>
-                    <li>Warm layers</li>
-                    <li>Gloves</li>
-                </ul>
-            </li>
-        </ol>
+        <div class="section">
+            <h2>What to pack</h2>
+            <ol>
+                <li>Ski equipment
+                    <ul>
+                        <li>Skis and bindings</li>
+                        <li>Boots and poles</li>
+                    </ul>
+                </li>
+                <li>Clothing and protection
+                    <ul>
+                        <li>Helmet and goggles</li>
+                        <li>Warm layers and gloves</li>
+                    </ul>
+                </li>
+            </ol>
+            <h2>Getting started</h2>
+            <iframe class="video" src="https://www.youtube.com/embed/n-UBie4Ioqo"
+                title="REI: What you need to know for your first day skiing"
+                loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
 
-        <h2 id="first-day-video">What to know for your first day</h2>
-        <iframe src="https://www.youtube.com/embed/n-UBie4Ioqo"
-            title="How to Ski: What You Need to Know for Your First Day, by REI"
-            loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <div class="section" id="snow-data">
+            <h2>Finding a powder week</h2>
+            <p>Choose a region in the Tableau chart to explore how snowfall varies by week.</p>
+            <div class="tableau-scroll" tabindex="0" role="region" aria-label="Scrollable ski resort visualization">
+                <tableau-viz src="https://public.tableau.com/views/TopSkiResorts/BestWeek"
+                    width="1100" height="710" toolbar="bottom"></tableau-viz>
+            </div>
+            <p><a href="https://public.tableau.com/app/profile/greg.emmerich/viz/TopSkiResorts/BestWeek">Top Ski Resorts by Greg Emmerich</a></p>
+        </div>
     </main>
 </body>
 </html>
